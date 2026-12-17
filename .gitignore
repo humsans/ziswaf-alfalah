@@ -1,0 +1,22 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Go
+backend/ziswaf-api
+backend/bin/
+
+# Node / React Web
+web/node_modules/
+web/dist/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+
+# Local uploads & DB data
+uploads/
+pg_data/
+.DS_Store
