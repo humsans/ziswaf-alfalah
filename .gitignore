@@ -20,3 +20,10 @@ mobile/.flutter-plugins*
 uploads/
 pg_data/
 .DS_Store
+
+# Flutter & Android generated/cache
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/.cxx/
+mobile/android/local.properties
+mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java

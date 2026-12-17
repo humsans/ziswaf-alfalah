@@ -1,0 +1,34 @@
+name: ziswaf_alfalah_mobile
+description: Aplikasi mobile petugas posko ZISWAF Masjid Al Falah Sariasih dengan cetak struk thermal Bluetooth dan antrean offline.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_riverpod: ^2.6.1
+  http: ^1.3.0
+  shared_preferences: ^2.5.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  connectivity_plus: ^6.1.3
+  image_picker: ^1.1.2
+  permission_handler: ^11.4.0
+  print_bluetooth_thermal: ^1.1.6
+  esc_pos_utils_plus: ^2.0.4
+  share_plus: ^10.1.4
+  path_provider: ^2.1.5
+  intl: ^0.20.2
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
