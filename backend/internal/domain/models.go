@@ -43,6 +43,7 @@ type CreateTransaksiRequest struct {
 	NominalTunai          decimal.Decimal `json:"nominal_tunai"`
 	NominalTransfer       decimal.Decimal `json:"nominal_transfer"`
 	BuktiBayarPath        *string         `json:"bukti_bayar_path"`
+	Alasan                string          `json:"alasan,omitempty"`
 }
 
 type Transaksi struct {

@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -21,21 +22,30 @@ type AuthClaims struct {
 	jwt.RegisteredClaims
 }
 
+func writeAuthError(w http.ResponseWriter, status int, msg string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_, _ = w.Write([]byte(fmt.Sprintf(`{"error":%q}`, msg)))
+}
+
 func JWTAuth(secret string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			authHeader := r.Header.Get("Authorization")
 			if !strings.HasPrefix(authHeader, "Bearer ") {
-				http.Error(w, `{"error":"token tidak ditemukan"}`, http.StatusUnauthorized)
+				writeAuthError(w, http.StatusUnauthorized, "token tidak ditemukan")
 				return
 			}
-			tokenStr := strings.TrimPrefix(authHeader, "Bearer ")
+			tokenStr := strings.TrimSpace(strings.TrimPrefix(authHeader, "Bearer "))
 			claims := &AuthClaims{}
 			token, err := jwt.ParseWithClaims(tokenStr, claims, func(t *jwt.Token) (any, error) {
+				if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
+					return nil, fmt.Errorf("metode signing tidak didukung: %v", t.Header["alg"])
+				}
 				return []byte(secret), nil
 			})
 			if err != nil || !token.Valid {
-				http.Error(w, `{"error":"token tidak valid"}`, http.StatusUnauthorized)
+				writeAuthError(w, http.StatusUnauthorized, "token tidak valid")
 				return
 			}
 			ctx := context.WithValue(r.Context(), UserContextKey, claims)
@@ -48,7 +58,7 @@ func RequireAdmin(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		claims, ok := r.Context().Value(UserContextKey).(*AuthClaims)
 		if !ok || claims.Role != "ADMIN" {
-			http.Error(w, `{"error":"akses ditolak: khusus ADMIN"}`, http.StatusForbidden)
+			writeAuthError(w, http.StatusForbidden, "akses ditolak: khusus ADMIN")
 			return
 		}
 		next.ServeHTTP(w, r)
